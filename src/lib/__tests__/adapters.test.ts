@@ -1,12 +1,16 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { JsonRpcProvider } from "ethers";
 import { Keypair } from "@solana/web3.js";
 import { base58Decode } from "../base58";
 import { createSolanaAdapter, isValidSolanaAddress } from "../chains/solana";
 import { createBitcoinAdapter } from "../chains/bitcoin";
 import { createEvmAdapter, evmChains } from "../chains/evm";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe("base58", () => {
   it("round-trips real Solana public keys", () => {
@@ -63,5 +67,29 @@ describe("adapters over HTTP", () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({ result: "0x10" }) })));
     await expect(createEvmAdapter(evmChains[0]).getLatestHeight()).resolves.toBe(16);
     expect(() => createEvmAdapter({ ...evmChains[0], family: "solana" })).toThrow(/not an EVM chain/);
+  });
+
+  it("EVM: reads balance in native units and validates addresses", async () => {
+    const getBalance = vi.spyOn(JsonRpcProvider.prototype, "getBalance").mockResolvedValue(1_500_000_000_000_000_000n);
+    const eth = createEvmAdapter(evmChains[0]);
+    await expect(eth.getBalance("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")).resolves.toBe(1.5);
+    await eth.getBalance("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
+    expect(getBalance).toHaveBeenCalledTimes(2);
+    expect(eth.isValidAddress("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")).toBe(true);
+    expect(eth.isValidAddress("0x123")).toBe(false);
+  });
+});
+
+describe("explorer links", () => {
+  it("builds an address URL on each chain's explorer", () => {
+    const expected: Record<string, string> = {
+      ethereum: "https://etherscan.io/address/0xabc",
+      base: "https://basescan.org/address/0xabc",
+      polygon: "https://polygonscan.com/address/0xabc",
+      bnb: "https://bscscan.com/address/0xabc",
+      hyperevm: "https://hyperevmscan.io/address/0xabc",
+    };
+    for (const chain of evmChains) expect(chain.explorerAddress("0xabc")).toBe(expected[chain.id]);
+    expect(createSolanaAdapter().info.explorerAddress("abc")).toBe("https://solscan.io/account/abc");
   });
 });
