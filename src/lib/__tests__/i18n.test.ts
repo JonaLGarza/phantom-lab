@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import i18n, { detectLang } from "../i18n";
 
 describe("detectLang", () => {
@@ -16,12 +16,27 @@ describe("detectLang", () => {
 });
 
 describe("language changes", () => {
+  // Newer Node versions shadow jsdom's localStorage, so provide one explicitly.
+  afterEach(() => vi.unstubAllGlobals());
+
   it("update <html lang>, the title and the stored choice", async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+    });
     await i18n.changeLanguage("es");
     expect(document.documentElement.lang).toBe("es");
     expect(document.title).toMatch(/wallet Phantom/);
     expect(localStorage.getItem("phantom-lab:lang")).toBe("es");
     await i18n.changeLanguage("en");
     expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("still works when storage is unavailable", async () => {
+    vi.stubGlobal("localStorage", undefined);
+    await i18n.changeLanguage("es");
+    expect(document.documentElement.lang).toBe("es");
+    await i18n.changeLanguage("en");
   });
 });
