@@ -1,5 +1,7 @@
 # Phantom Lab
 
+[![CI](https://github.com/JonaLGarza/phantom-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/JonaLGarza/phantom-lab/actions/workflows/ci.yml) [![Deploy](https://github.com/JonaLGarza/phantom-lab/actions/workflows/deploy.yml/badge.svg)](https://github.com/JonaLGarza/phantom-lab/actions/workflows/deploy.yml)
+
 Small, real integrations with the [Phantom](https://phantom.com) wallet across Solana, Bitcoin and five EVM chains, built with React, TypeScript and React Query. Mainnet is read-only; transfers only ever run on Solana devnet with test SOL.
 
 **Live:** https://jonalgarza.github.io/phantom-lab/ · English and Spanish (`?lang=es`), light and dark themes.
