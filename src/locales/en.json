@@ -1,0 +1,120 @@
+{
+  "app": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "switch_to": "Español",
+    "switch_lang": "es",
+    "theme_light": "Use light theme",
+    "theme_dark": "Use dark theme",
+    "doc_title": "Phantom Lab: Solana, Bitcoin and EVM with the Phantom wallet",
+    "author": "Built by Jonathan López",
+    "portfolio": "Portfolio"
+  },
+  "live": {
+    "network": "Network",
+    "unit": "Unit",
+    "height": "Latest block"
+  },
+  "web3lab": {
+    "heading": "Phantom Lab",
+    "intro": "Small, real integrations with the Phantom wallet across Solana, Bitcoin and five EVM chains, built with React Query. Mainnet is read-only; transfers only ever run on Solana devnet with test SOL.",
+    "loading": "Loading…",
+    "stack": "Built with React, TypeScript, @tanstack/react-query, @solana/web3.js, ethers.js, zod and the Hyperliquid and Esplora APIs, with tests in Vitest + Testing Library.",
+    "view_source": "View source",
+    "network": {
+      "title": "Solana mainnet",
+      "slot": "Slot",
+      "epoch": "Epoch",
+      "progress": "Epoch progress",
+      "error": "RPC unavailable",
+      "error_hint": "The public RPC is rate-limited; retrying shortly."
+    },
+    "wallet": {
+      "title": "Phantom wallet",
+      "not_installed": "Phantom wasn't detected in this browser.",
+      "install": "Get Phantom",
+      "connect_hint": "Connect to read your balance and recent activity. Only your public address is used.",
+      "connect": "Connect Phantom",
+      "connecting": "Connecting…",
+      "disconnect": "Disconnect",
+      "address": "Address",
+      "balance": "Balance",
+      "recent_tx": "Recent transactions",
+      "no_tx": "No transactions yet.",
+      "sign": "Sign a message",
+      "sign_message": "Hello from Jonathan's portfolio 👋",
+      "signature": "Signature"
+    },
+    "sections": {
+      "solana": "Solana mainnet",
+      "solana_intro": "Live network stats and your Phantom wallet: balance, recent transactions and message signing.",
+      "multichain": "Multi-chain",
+      "multichain_intro": "One ChainAdapter interface, seven networks: Solana (@solana/web3.js), Bitcoin (Esplora API + a hand-written bech32/bech32m validator) and Ethereum, Base, Polygon, BNB Chain and HyperEVM (ethers.js via Phantom's EVM provider).",
+      "devnet": "Send SOL on devnet",
+      "devnet_intro": "Build, sign and confirm a real transaction with optimistic UI and rollback — on devnet, with free test SOL.",
+      "markets": "Perp markets",
+      "markets_intro": "Live Hyperliquid perpetuals — the venue behind Phantom Perps: mark price, 24h change, funding, open interest and volume, polled every 5s with React Query."
+    },
+    "multichain": {
+      "heights": "Latest block per chain",
+      "slot": "slot",
+      "block": "block",
+      "evm_wallet": "Phantom EVM wallet",
+      "connect_hint": "Connect Phantom's Ethereum account to switch networks and verify a signature.",
+      "connect": "Connect EVM account",
+      "network": "Network",
+      "switch": "Switch network",
+      "sign_verify": "Sign & verify",
+      "verified": "Signature verified",
+      "not_verified": "Signature does not match"
+    },
+    "devnet": {
+      "title": "Devnet transfer",
+      "hint": "In Phantom, turn on Settings → Developer Settings → Testnet Mode and choose Solana Devnet. This page only ever submits to devnet.",
+      "connect_first": "Connect Phantom in the Solana mainnet section above to send test SOL on devnet.",
+      "balance": "Devnet balance",
+      "airdrop": "Airdrop 1 test SOL",
+      "airdropping": "Requesting…",
+      "airdrop_error": "The public faucet is rate-limited. Try again later or use faucet.solana.com.",
+      "recipient": "Recipient address",
+      "amount": "Amount (SOL)",
+      "send": "Send",
+      "progress": "Transaction progress",
+      "view_tx": "View on Solana Explorer",
+      "stage": {
+        "idle": "Send",
+        "signing": "Sign in Phantom",
+        "sending": "Sending",
+        "confirming": "Confirming",
+        "confirmed": "Confirmed"
+      },
+      "errors": {
+        "invalid_address": "Not a valid Solana address",
+        "invalid_amount": "Enter an amount greater than 0",
+        "insufficient_or_over_cap": "Max {{max}} SOL and within your devnet balance"
+      }
+    },
+    "markets": {
+      "title": "Hyperliquid perpetuals",
+      "market": "Market",
+      "price": "Mark price",
+      "funding": "Funding (APR)",
+      "funding_hint": "Hourly funding rate × 24 × 365. Positive: longs pay shorts.",
+      "oi": "Open interest",
+      "volume": "24h volume",
+      "chart_label": "{{coin}} mark price, last 24 hours, 15-minute candles",
+      "source": "Data: Hyperliquid public info API. Read-only, not financial advice.",
+      "chart_keys": "Use the left and right arrow keys to read prices; Home and End jump to the start and end."
+    },
+    "bitcoin": {
+      "title": "Phantom Bitcoin wallet",
+      "connect_hint": "Connect Phantom's Bitcoin accounts to see the payment and ordinals addresses and sign a BIP-322 message.",
+      "connect": "Connect Bitcoin",
+      "sign": "Sign message (BIP-322)",
+      "purpose": {
+        "payment": "Payment",
+        "ordinals": "Ordinals"
+      }
+    }
+  }
+}
