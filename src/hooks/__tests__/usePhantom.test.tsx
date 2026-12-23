@@ -9,9 +9,36 @@ const install = (provider: ReturnType<typeof fakeSolanaProvider>) => {
 };
 
 describe("usePhantom", () => {
-  it("reports unavailable when Phantom is not installed", () => {
+  it("reports unavailable when Phantom is not installed", async () => {
+    delete (window as unknown as { phantom?: unknown }).phantom;
     const { result } = renderHook(() => usePhantom());
     expect(result.current.status).toBe("unavailable");
+    await act(() => result.current.connect());
+    expect(result.current.status).toBe("unavailable");
+    await expect(result.current.signMessage("hi")).rejects.toThrow("Phantom not available");
+  });
+
+  it("signs a UTF-8 message", async () => {
+    const provider = install(fakeSolanaProvider());
+    const { result } = renderHook(() => usePhantom());
+    await waitFor(() => expect(result.current.status).toBe("disconnected"));
+    const signature = await result.current.signMessage("hello");
+    expect(Array.from(signature)).toEqual([0xde, 0xad, 0xbe, 0xef]);
+    expect(provider.signMessage).toHaveBeenCalledWith(new TextEncoder().encode("hello"), "utf8");
+  });
+
+  it("follows connect events and treats a null account change as a disconnect", async () => {
+    const provider = install(fakeSolanaProvider());
+    const { result } = renderHook(() => usePhantom());
+    await waitFor(() => expect(result.current.status).toBe("disconnected"));
+
+    act(() => provider.emit("connect", provider.key));
+    expect(result.current.status).toBe("connected");
+    expect(result.current.publicKey?.toBase58()).toBe(provider.key.toBase58());
+
+    act(() => provider.emit("accountChanged", null));
+    expect(result.current.status).toBe("disconnected");
+    expect(result.current.publicKey).toBeNull();
   });
 
   it("tries a silent trusted reconnect on mount", async () => {
